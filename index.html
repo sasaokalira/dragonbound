@@ -154,7 +154,7 @@ h2{margin:6px 0 15px}
 <div id=cols><aside id=gear><h2>Equipamentos</h2><div id=paper><canvas id=paperHero width=627 height=627></canvas><strong id=crest style="padding:8px;color:#ffda8e"></strong></div><div id=bag></div><small id=set></small></aside>
 <aside id=partner><h2>Dragão vinculado</h2><div id=bond><canvas id=wing width=540 height=310></canvas></div><div id=skill></div></aside>
 <aside id=collection style="grid-column:1/-1"><h2>Minha coleção</h2><section><button id=openBook onclick="openBook21()">✦ Guia de dragões</button><small id=total></small><div id=pages><button id=prev>‹</button><button id=next>›</button></div></section><div id=nest></div></aside><aside id=history><h2>Últimos drops</h2><small id=log></small><details><summary>Chances e regras</summary><small id=rules></small></details></aside></div>
-<footer><span id=save>Salvamento local · Até 8 h offline a 1×</span><span>2.6 • Arte remasterizada</span></footer></main>
+<footer><span id=save>Salvamento local · Até 8 h offline a 1×</span><span>2.7 • Encontros com dragões</span></footer></main>
 <style>
 #codex{width:min(960px,96vw);padding:clamp(12px,2vw,26px);max-height:94dvh;background:radial-gradient(ellipse at top left,#30204a,#100e20 74%);color:#fff0d6}
 #codex::backdrop{background:#060415ce}
@@ -182,7 +182,7 @@ h2{margin:6px 0 15px}
 <div id=bookBody><canvas id=bookArt width=512 height=480></canvas>
 <div id=bookInfo aria-live=polite><h3 id=breedTitle></h3><small id=breedOwned></small>
 <div id=stats21><div><b id=bookPC></b><small>PC base máximo</small></div><div><b id=bookMagic></b><small>Poder mágico</small></div></div>
-<label for=bookZone>Chance de ovo por vitória</label><select id=bookZone></select>
+<small id=luck27 style="display:block;color:#ffdb84;margin:8px 0"></small><label for=bookZone>Chance por vitória com a sequência atual</label><select id=bookZone></select>
 <p>Ronda comum <b id=bookNormal></b></p><p>Semichefe <b id=bookElite></b></p><p>Chefe do mundo <b id=bookBoss></b></p>
 <small style="margin-top:12px">Cada dragão pode despertar um dos cinco sinetes.</small></div></div>
 <div id=bookFoot><span id=bookCount></span><button onclick="this.closest('dialog').close()">Fechar</button></div></dialog>
@@ -232,7 +232,7 @@ return sign}
 function hatch(type,x=0,sign=rollSign22(type),bind=true){
 let id=s.pets.length;s.lastSerial=(s.lastSerial||0)+1;s.pets.push({serial:s.lastSerial,type,sign,x,uses:0,energy:0});if(bind&&s.d<0)s.d=id;return id}
 function migrate(){if(!s.pets){let prev=s.d;s.pets=[];s.d=-1;s.eg.forEach((count,i)=>{for(let k=0;k<count;k++){let j=hatch(i,k?0:s.link[i]);if(!k&&i===prev)s.d=j}});s.p=0;delete s.b}}
-function upgrade(){if(s.hero?.v)normalizeBody(s.hero.v);
+function upgrade(){if(!Number.isInteger(s.common27)||s.common27<0||s.common27>4)s.common27=0;if(s.hero?.v)normalizeBody(s.hero.v);
  s.encounters??=[]
  if(!Array.isArray(s.encounters)||s.encounters.some(d=>!Number.isInteger(d?.type)||d.type<0||d.type>6||!Number.isInteger(d.sign)||d.sign<0||d.sign>4))throw Error()
  s.coins??=0;s.pending??=[];s.shopID??=0
@@ -340,7 +340,12 @@ while(!b.over)strike(b,r)
 if(!b.h)break
 finish(b);prev=b;if(j===5)wins++
 }}return wins}
-const rates=()=>chief()?[55,35,10]:final()?[22,7,1]:[7,.9,.1],eggs=(zone=region(),last=final(),bossFight=chief())=>{let a=[[4,1,.2,.03,.002],[4,2,.6,.1,.01],[4,2,1,.3,.05],[4,3,1.3,.5,.08],[4,3,1.6,.7,.1]][zone];let total=a.reduce((x,y)=>x+y);let odds=a.map((n,j)=>n*(bossFight?15:last?3:.5)/total*(j===4?1.35:1.1));return [...odds,odds[4]*1.25,odds[4]*.5]}
+const rates=()=>chief()?[55,35,10]:final()?[22,7,1]:[7,.9,.1],eggs=(zone=region(),last=final(),bossFight=chief(),streak=s.common27)=>{
+ const [brown,green,red,black]=[[52,28,4,.24],[45,29,6,.48],[39,29,8,1],[34,28,11,1.6],[29,27,13,2.4]][zone]
+ const pool=[brown,green,100-brown-green-red-2.75*black,red,black,black*1.25,black*.5]
+ const guaranteed=streak>=4,base=guaranteed?100-brown-green:100
+ return pool.map((n,i)=>guaranteed&&i<2?0:n*(bossFight?20:last?4:.7)/base)
+}
 function roll(arr){let r=Math.random()*100;for(let j=arr.length-1;j>=0;j--)if((r-=arr[j])<0)return j;return -1}
 const rand=n=>Math.floor(Math.random()*n)
 function loot(){
@@ -352,7 +357,7 @@ let j=rand(5),a=craft(j,r,s.f,Math.random());a.id=s.k;s.pending.push(a)
 
 
 drops.push(labels[j][r]+' +'+a.pc+' PC')}
-if(e>=0){let sign=rollSign22(e);s.encounters.push({type:e,sign});drops.push(names[order[e]]+' · '+spells[sign])}
+if(e>=0){s.common27=e<2?s.common27+1:0;let sign=rollSign22(e);s.encounters.push({type:e,sign});drops.push(names[order[e]]+' · '+spells[sign])}
 for(let t of drops)s.log.unshift(tag(s.f)+' · '+t)
 s.log=s.log.slice(0,7);return drops.join(' · ')}
 function fight(win){
@@ -643,7 +648,7 @@ let start=20*(level()-1)**2,end=20*level()**2
 $('xp').innerHTML=fmt(s.x-start)+' / '+fmt(end-start)+' XP<i><em style="width:'+100*(s.x-start)/(end-start)+'%"></em></i>'
 $('pc').innerHTML='Base '+base()+' · Itens '+gearPC()+'<br>Vínculo '+dragonPC(s.d)+' · '+fmt(s.k)+' vitórias'
 $('log').textContent=s.log.join('  •  ')||'Nenhum item ou ovo ainda.'
-$('rules').innerHTML='XP do cavaleiro · A cada 5 XP de combate, você recebe 1 XP extra. Sgyael (azul) é 25% mais frequente que Svarn (preto). Gullnir (dourado) tem metade da chance de Svarn. Ovos na ronda atual · '+eggs().map((v,i)=>names[order[i]]+' '+v.toLocaleString('pt-BR',{maximumFractionDigits:6})+'%').join(', ')+'. Sinetes · Metal 55%, Gelo 27%, Fogo 13%, Raio 4,5%, Sombra 0,5%. Para Svarn (preto), Metal tem 54,9% e Sombra tem 0,6%. A energia persiste entre duelos. Fases concluídas rendem ouro e drops, mas o treino do cavaleiro, dragão e sinete para no nível 1 + duas vezes o número da fase. O PC dos vínculos cresce com o avanço na campanha. Estimativa de 100 fases com os atributos atuais. A vida e o escudo persistem por seis rondas. Derrotas reiniciam a fase sem perder recompensas. Guerreiros causam sangramento, magos aumentam o dano direto recebido em 20% e demônios atacam três vezes e queimam. Efeitos duram duas ações inimigas dentro da ronda. Chefes do mundo causam dano duplo a cada terceiro golpe. Equipamento e vínculo mudam no próximo duelo. Equipamentos neste duelo · '+rates().map((r,i)=>rare[i]+' '+fmt(r)+'%').join(', ')+'. O vínculo ativo ganha experiência. Atributos viram PC. O conjunto usa a menor raridade equipada. '
+$('rules').innerHTML='XP do cavaleiro · A cada 5 XP de combate, você recebe 1 XP extra. Sgyael (azul) é 25% mais frequente que Svarn (preto). Gullnir (dourado) tem metade da chance de Svarn. Após quatro ovos marrons ou verdes seguidos, o próximo será laranja ou mais raro. Libertar também conta. Ovos na ronda atual · '+eggs().map((v,i)=>names[order[i]]+' '+v.toLocaleString('pt-BR',{maximumFractionDigits:6})+'%').join(', ')+'. Sinetes · Metal 55%, Gelo 27%, Fogo 13%, Raio 4,5%, Sombra 0,5%. Para Svarn (preto), Metal tem 54,9% e Sombra tem 0,6%. A energia persiste entre duelos. Fases concluídas rendem ouro e drops, mas o treino do cavaleiro, dragão e sinete para no nível 1 + duas vezes o número da fase. O PC dos vínculos cresce com o avanço na campanha. Estimativa de 100 fases com os atributos atuais. A vida e o escudo persistem por seis rondas. Derrotas reiniciam a fase sem perder recompensas. Guerreiros causam sangramento, magos aumentam o dano direto recebido em 20% e demônios atacam três vezes e queimam. Efeitos duram duas ações inimigas dentro da ronda. Chefes do mundo causam dano duplo a cada terceiro golpe. Equipamento e vínculo mudam no próximo duelo. Equipamentos neste duelo · '+rates().map((r,i)=>rare[i]+' '+fmt(r)+'%').join(', ')+'. O vínculo ativo ganha experiência. Atributos viram PC. O conjunto usa a menor raridade equipada. '
 }
 function dragon(c,j){
 let [a,b,h]=colors[j],o='#120f22',iv='#ffe4a6'
@@ -1820,6 +1825,8 @@ function openBook21(){
  $('codex').scrollTop=0
 }
 function bookOdds21(){
+ $('luck27').textContent=s.common27>=4?'✦ 4/4 · Próximo ovo garantido de laranja ou superior!':'Marrons ou verdes seguidos · '+s.common27+'/4. Após quatro, o próximo ovo será laranja ou mais raro.'
+
  let z=Number($('bookZone').value)
  for(let [j,k] of ['bookNormal','bookElite','bookBoss'].entries()){
  let chance=eggs(z,j>0,j===2)[breed21]
