@@ -251,7 +251,7 @@ body .sun30 .icon{filter:drop-shadow(0 0 6px #ffe365)}
 <div id=cols><aside id=gear><h2>Equipamentos</h2><div id=paper><canvas id=paperHero width=627 height=627></canvas><strong id=crest style="padding:8px;color:#ffda8e"></strong></div><div id=bag></div><small id=set></small></aside>
 <aside id=partner><h2>Dragão vinculado</h2><div id=bond><canvas id=wing width=540 height=310></canvas></div><div id=skill></div><button hidden id=ask28>✧ Ouvir dragão</button></aside>
 <aside id=collection style="grid-column:1/-1"><h2>Minha coleção</h2><section><button id=openBook onclick="openBook21()">✦ Guia de dragões</button><small id=total></small><div id=pages><button id=prev>‹</button><button id=next>›</button></div></section><div id=nest></div></aside><aside id=history><h2>Últimos drops</h2><small id=log></small><details><summary>Chances e regras</summary><small id=rules></small></details></aside></div>
-<footer><span id=save>Salvamento local · Até 8 h offline a 1×</span><span>2.10 • Ferraria</span></footer></main>
+<footer><span id=save>Salvamento local · Até 8 h offline a 1×</span><span>2.10.1 • Ferraria</span></footer></main>
 <style>
 #codex{width:min(960px,96vw);padding:clamp(12px,2vw,26px);max-height:94dvh;background:radial-gradient(ellipse at top left,#30204a,#100e20 74%);color:#fff0d6}
 #codex::backdrop{background:#060415ce}
@@ -1510,13 +1510,11 @@ function loose(c,row,f,tone,state,time){
  }
  let girl=row===5
  let [x,y]=(girl?[[100,61],[104,65],[97,57],[110,66],[100,67],[107,80],[108,66],[105,92]]:[[97,67],[101,69],[98,64],[104,71],[99,75],[97,81],[74,80],[105,98]])[f]
- let flick=state==='attack'?Math.sin(Math.PI*clamp(time)):0,run=state==='walk'?1:0
- let p=clock*.005
  c.save();c.translate(x-96,y-155)
  if(f===6&&girl)c.scale(-1,1)
- c.rotate((f===7?.02:f===6?-.15:-.39)+run*.28+flick*.38+Math.sin(p)*.055)
+ c.rotate((f===7?.02:f===6?-.15:-.39))
  for(let i=0;i<2;i++){
- c.save();c.translate(0,9+i*4);c.rotate(-i*.24+.063*Math.sin(p+i))
+ c.save();c.translate(0,9+i*4);c.rotate(-i*.24)
  c.scale(1.18-i*.13,f===7?.81:1.24)
  c.drawImage(streamCache.get(tone),-63,-24,68,56);c.restore()
  }
