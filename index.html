@@ -159,11 +159,11 @@ h2{margin:6px 0 15px}
 #film29 h1{font:normal clamp(25px,4vw,64px) Georgia;margin:8px 0;color:#ffe2a1}
 #film29 p{font:clamp(18px,2vw,32px)/1.45 Georgia;margin:10px 0;max-width:46em}
 #film29 #next29{background:#f6d18e;color:#211021}
-#film29 #progress29{color:#c3ffee;letter-spacing:4px}
+#film29 #progress29{font-size:clamp(9px,1vw,15px);color:#c3ffee;letter-spacing:4px}
 @media(max-height:480px){#film29 .verse{bottom:23%}#film29 p{font-size:16px}#film29 h1{font-size:24px}}
 @media(max-width:540px){#progress29{display:none}#film29 small{font-size:10px}}
 </style>
-<dialog id=library29><h2>✦ Crônicas ✦</h2><div id=books29></div><button onclick="this.closest('dialog').close()">Voltar ao jogo</button></dialog>
+<dialog id=library29><h2>✦ Crônicas ✦</h2><center>A Última Chama · Saga I<br><small>Quarta Asa · Segundo Esquadrão</small></center><div id=books29></div><button onclick="this.closest('dialog').close()">Voltar ao jogo</button></dialog>
 <dialog id=film29 aria-labelledby=title29><canvas id=sky29></canvas><div class=veil></div>
 <nav><small id=part29></small><button id=skip29>Pular história</button></nav>
 <div class=verse aria-live=polite><small id=voice29></small><h1 id=title29></h1><p id=verse29></p></div>
@@ -262,7 +262,7 @@ body .sun30 .icon{filter:drop-shadow(0 0 6px #ffe365)}
 <div id=cols><aside id=gear><h2>Equipamentos</h2><div id=paper><canvas id=paperHero width=627 height=627></canvas><strong id=crest style="padding:8px;color:#ffda8e"></strong></div><div id=bag></div><small id=set></small></aside>
 <aside id=partner><h2>Dragão vinculado</h2><div id=bond><canvas id=wing width=540 height=310></canvas></div><div id=skill></div><button hidden id=ask28>✧ Ouvir dragão</button></aside>
 <aside id=collection style="grid-column:1/-1"><h2>Minha coleção</h2><section><button id=openBook onclick="openBook21()">✦ Guia de dragões</button><small id=total></small><div id=pages><button id=prev>‹</button><button id=next>›</button></div></section><div id=nest></div></aside><aside id=history><h2>Últimos drops</h2><small id=log></small><details><summary>Chances e regras</summary><small id=rules></small></details></aside></div>
-<footer><span id=save>Salvamento local · Até 8 h offline a 1×</span><span>2.11.4 • Sinetes</span></footer></main>
+<footer><span id=save>Salvamento local · Até 8 h offline a 1×</span><span>2.12.1 • Quarta Asa</span></footer></main>
 <style>
 #codex{width:min(960px,96vw);padding:clamp(12px,2vw,26px);max-height:94dvh;background:radial-gradient(ellipse at top left,#30204a,#100e20 74%);color:#fff0d6}
 #codex::backdrop{background:#060415ce}
@@ -531,21 +531,40 @@ function speak28(k,manual=false){
 }
 let chat28=0
 $('ask28').onclick=()=>speak28([5,6,7,8,9,0][chat28++%6],true)
-const stories29=[
-['O chamado','A ponte de Basgiath é tão estreita que você precisa pôr um pé diante do outro. No fim dela, a comandante Vaelora risca nomes de uma lista.','— @? Entre. Se ouvir seu nome outra vez, não responda.','O sino toca seis vezes. Entre a quinta e a sexta badalada, uma voz que vem debaixo da ponte chama você pelo nome.','Vaelora fecha o portão. Na lista, ao lado do seu nome, alguém já escreveu uma data. É a de amanhã.'],
-['O preço da sobrevivência','A última arma bate nas pedras. Em vez de anunciar a vitória, Vaelora leva você à casa do sino.','— Nosso sentinela morreu ontem. Hoje de manhã ele assinou a sua entrada.','Sob a manga do morto, veias negras desenham seis círculos. A tinta na sua lista ainda está úmida.','A corda do sino desce sozinha. Presa à ponta, uma escama atravessada por um fio de cobre. Na outra ponta do fio, bem além da muralha, fica o Vale dos Dragões.'],
-['O silêncio das escamas','Há centenas de ninhos no vale. Nenhum filhote pede comida. Os dragões adultos dormem de olhos abertos.','Você encosta a espada no fio. Por um instante, ouve centenas de vozes tentando pronunciar o mesmo nome.','Ao cortar o cobre, você devolve o fôlego ao vale. Uma cria espirra uma fagulha. A mãe ergue a cabeça.','Entre as pedras, um fecho de prata traz o grifo dos paladinos. A trilha de cobre sobe a Montanha da Perdição.'],
-['Asas inimigas','O paladino desmonta e atira a lança aos seus pés. Seu grifo manca. No tornozelo da criatura, o mesmo fio de cobre.','— Procurava um ladrão de dragões? Eu vim atrás de quem está roubando a voz dos meus grifos.','Vocês juntam os mapas. Cada ninho atacado é um ponto. Ligados, os pontos desenham seis círculos ao redor de Eldheim.','O paladino oferece uma pena. — Quando ouvir a voz de alguém que ama lá embaixo, sopre. Se a pena não se mover, corra.'],
-['Aqueles que drenam','No fundo de Eldheim, a voz de Vaelora pede socorro. Você sopra. A pena permanece imóvel.','Atrás da pedra, os Venins recolhem vozes em seis campânulas de vidro. Uma delas chama você como fez a ponte.','Você quebra o vidro. Na memória que escapa dele, um cavaleiro segura a cabeça de um dragão morto e implora por mais uma palavra.','— Meu nome é Orven. Se eu unir todos os vínculos em Aretia, talvez consiga ouvi-la outra vez.'],
-['O vínculo quebrado','O Wyvern cai entre as torres de Aretia. Orven estende a mão para a última campânula. Há um pequeno som lá dentro.','— Só mais um toque, @. Depois eu devolvo todas as vozes. Juro.','Você entrega a pena a Orven. Ele sopra. Nada. Pela primeira vez em anos, o cavaleiro escuta o silêncio inteiro.','Orven abre a mão. Quando o vidro se parte, milhares de vozes voltam para casa. Uma delas fica. — Orven. Feche a passagem.'],
-['Além das fronteiras','Ao amanhecer, Vaelora traz a lista de Basgiath. A data ao lado do seu nome desapareceu.','No verso do papel surge um mapa. Além da última fronteira conhecida, alguém marcou uma segunda ponte.','O vento ergue a pena do paladino. Do outro lado da montanha, um sino responde ao de Basgiath.','Uma voz atravessa o ar. — @, demorou tanto. Já estávamos perdendo a esperança.']
-]
-const echoes29=['Fique perto de mim, @. Vamos atravessar isso juntos.','Escute o intervalo entre os sons. É lá que se esconde a verdade.','@, pela primeira vez na vida, prefiro ficar em silêncio.','Se essa voz tocar em você, queimo até o último fio.','Lembre-se da minha voz, @. Só da minha.','Tenho uma péssima notícia. Pela primeira vez, não tenho um plano.','Já ouvi esse sino, quando ainda havia dois céus.']
-const film29=$('film29'),lib29=$('library29'),partName29=['Prólogo','Capítulo I','Capítulo II','Capítulo III','Capítulo IV','Capítulo V','Epílogo']
+const stories29=[["O dia da escolha", "Há duzentos anos, humanos e dragões encerraram a guerra com um pacto. Cada dragão escolheria seu cavaleiro. Dessa união nasceria um poder único, o sinete.", "Hoje você se apresenta em Basgiath, o instituto que forma esses cavaleiros. Um rapaz tenta tirar a própria orelha de dentro de um elmo grande demais.", "— Kael, prazer. Meu pai me deu duas opções. Vir pra cá ou passar o resto da vida ordenhando vacas.", "A general Vaelora corre o dedo pela lista. — @! Quarta Asa, Segundo Esquadrão. Ao lado daquele balde com pernas.", "Kael ergue a viseira. — Acho que sou eu.", "— Acertou. Sou Daren, seu líder de esquadrão. — Ele aponta para o cadete que reúne os outros líderes sob um estandarte negro. — Aquele é Riven, nosso dirigente de asa. Ele comanda toda a Quarta Asa.", "Um estrondo abre a muralha norte. Homens de olhos vermelhos atravessam os escombros. A grama seca sob os pés deles.", "— Venins! — Vaelora desembainha a espada. — Tenentes, comigo na muralha! Dirigentes de asa, protejam os cadetes!", "Kael enfim acerta o elmo. — Já estou com saudade das vacas."], ["Batismo de fogo", "Um Venin encosta a mão no chão. A pedra sob os pés de um cadete vira pó. Você o puxa pela gola um instante antes da queda.", "— Eles drenam a magia de tudo que tocam! — grita Daren. — Mantenham distância das mãos!", "Riven sobe nos degraus da torre. — Quarta Asa! Primeiro e Terceiro, segurem os portões. Segundo, levem os feridos à enfermaria!", "Daren conta os invasores entre vocês e a enfermaria. — Uma dúzia. Eu seguro os da escada. @, Kael, como vão atravessar o pátio?", "Kael arranca uma porta das dobradiças e a ergue como escudo. — Você abre caminho, @. Eu levo a porta."], ["A ordem de Vargath", "O último ferido chega à enfermaria. Do alto da torre, vocês veem o comandante dos Venins, Vargath, ordenar que seus homens recuem do arsenal.", "— Entraram aqui pra roubar armas e esqueceram de levar as armas? — pergunta Kael.", "Um sinal vermelho sobe do vale. Vargath responde com uma labareda. Só então você percebe que todos os dragões da guarda estão aqui, defendendo a escola.", "Vaelora chama Riven. — Preciso de Vargath vivo. Descubra a quem ele deu o sinal. — O dirigente de asa se vira para Daren. — A torre é do Segundo. Leve os dois da porta."], ["Ninhos sem guarda", "Vargath cai de joelhos. Você exige saber quem está no vale.", "— Quantos dragões vocês trouxeram pra defender uma escola, @? E quantos ficaram pra proteger os ovos?", "Ele ri até o último fôlego. Um rugido atravessa as montanhas. Os dragões abandonam as muralhas de uma só vez.", "Daren entrega a você um mapa. — Os saqueadores vão precisar de carroças. Pela trilha dos pastores vocês chegam à saída do vale antes deles.", "— E a nossa promoção? — pergunta Kael. Daren entrega a ele dois cantis. — Responsável pela água."], ["A trilha dos pastores", "Ao amanhecer, a trilha termina num deslizamento. Kael se ajoelha junto a uma cerca arrebentada e examina o barro.", "— Seis carroças pesadas. A última está com uma roda torta. — Você pergunta onde ele aprendeu a rastrear. — Tenta esconder uma carroça quebrada do meu pai.", "Um assobio vem da encosta. Saqueadores com armaduras de âmbar desmontam a ponte atrás de vocês.", "Do outro lado do rio, a roda torta deixa uma marca funda em direção aos ninhos. Vocês seguem pela margem."], ["Uma sobrancelha a menos", "Sob a asa de uma dragoa caída, alguma coisa soluça. Kael oferece um pedaço de carne seca. Um filhote responde com uma labareda.", "— Ainda tenho as duas sobrancelhas, @? — Você oferece a ele o segundo cantil.", "Uma enorme dragoa prateada pousa entre os ninhos. — Sou Aeryndra, matriarca do vale. Aquele pequeno ainda ontem cabia na palma da minha garra.", "Ela conta dezessete ninhos vazios. — Levaram até o último ovo primordial. Adulto, um dragão dessa linhagem pode reduzir uma cidade a cinzas.", "O filhote corre até ela. Preso entre seus dentes há um pedaço de manto. Aeryndra reconhece o cheiro. — Skeldir. Ele guarda a saída norte."], ["O selo de prata", "Skeldir tenta alcançar a espada. Kael pisa na lâmina. — Já deu trabalho demais por hoje.", "Na bolsa do saqueador há um recibo de entrega dos dezessete ovos. O comboio já passou. O documento traz o selo dos paladinos de grifos.", "— A estrada da Montanha da Perdição passa pela fortaleza deles — diz Aeryndra. — Se assinassem isso diante de mim, ainda assim eu perguntaria por quê.", "Ela mostra uma coleira de ferro entre os espólios. Por dentro, dezenas de agulhas apontam para a garganta.", "— Os Venins querem que nossas crias obedeçam a quem segurar as rédeas. Descubram onde levaram meus pequenos."], ["Flechas de boas-vindas", "A primeira flecha se crava entre seus pés. A segunda prende a manga de Kael a um pinheiro.", "— BASGIATH, RENDAM-SE! — grita um paladino. Você ergue o recibo. — Viemos pelos ovos que vocês receberam no vale!", "— Vocês roubam nossos filhotes de grifo e ainda vêm cobrar pedágio? — O paladino dá o sinal de ataque.", "Kael deixa metade da manga no pinheiro. — Acho que pulamos uma parte importante da conversa.", "Só o comandante Hrímnir pode confirmar a assinatura do recibo. Para falar com ele, vocês precisam alcançar a fortaleza no cume."], ["O posto dos desaparecidos", "No posto abandonado, Kael encontra desenhos de grifos pregados à parede. Sob cada um, uma data e o nome de quem ainda o procura.", "O desenho mais gasto mostra um grifo de bico lascado. “Bruma. Desapareceu há três anos. Responde a dois assobios. Procurar Hrímnir.”", "No pátio há marcas de rodas. Uma deixa o mesmo sulco torto do vale. A trilha contorna a fortaleza por um túnel de mineração.", "Você guarda o desenho. Se os paladinos também perderam suas crias, quem recebeu os ovos?", "Uma sombra cobre o posto. Hrímnir mergulha sobre vocês, lança em punho."], ["O inimigo errado", "O grifo de Hrímnir aterrissa na neve. Ferido, o comandante se põe entre você e a montaria. — Poupe a minha companheira.", "Você baixa a espada e entrega o recibo. Hrímnir lê a assinatura. — Escreveram meu nome errado.", "Ele mostra uma ordem de captura dos filhotes de grifo assinada por Vaelora. Kael aproxima os papéis. — Mesmo jeito de escrever o “g”. Custava arrumar dois falsários?", "Enquanto vocês lutavam, as carroças cruzaram o túnel rumo a Eldheim. Um Wyvern de asas tortas surge sobre a saída. Há uma lasca em seu bico.", "Hrímnir assobia duas vezes. A criatura vira a cabeça. Por um instante, recolhe as asas. Então o Venin montado nela puxa uma corrente e a força a seguir.", "— Bruma — sussurra Hrímnir. — Passei três anos procurando por ele.", "Ele estende a mão. — Nossos povos podem continuar se odiando amanhã. Hoje eu vou buscar meu amigo. Vocês vêm?"], ["A fábrica de asas", "Hrímnir guia vocês pelo túnel até o Abismo de Eldheim. Sob uma ponte de ferro, centenas de jaulas descem por correntes.", "Uma placa registra a chegada dos dezessete ovos. Dezesseis estão na incubadora. Ao lado do último, alguém escreveu “Primordial. Transferido para Aretia”.", "Um Venin aperta uma coleira em um grifo. Magia roubada sobe pelo ferro. As penas caem, as asas se alongam e o animal luta para respirar.", "— É assim que fazem os Wyverns — diz Hrímnir. — Kael, solte as jaulas. @, venha comigo. Vou chamar o Bruma."], ["Dois assobios", "Mordrakk, o carcereiro, dá uma ordem. Bruma avança. Hrímnir larga a lança e assobia duas vezes.", "O grifo resiste à corrente por um segundo. É o tempo que você precisa para enfiar a espada entre os elos. Kael derruba a alavanca das jaulas.", "A corrente se parte. Bruma derruba Hrímnir e começa a arrancar os botões de sua armadura com o bico.", "— Ele fazia isso quando era pequeno — diz o paladino, rindo e chorando ao mesmo tempo.", "Kael se senta no chão. Um corte no pulso, onde Mordrakk o agarrou, começa a escurecer. — Alguém mais está sentindo cheiro de terra queimada?"], ["O primeiro desertor", "Com a queda de Mordrakk, os grifos levam os dezesseis ovos de volta ao vale. Bruma segue com eles, livre da corrente, ainda com asas de Wyvern.", "Na mesa do carcereiro há um retrato de Vaelora ao lado de um homem com a insígnia de general. No verso, uma dedicatória de Orven, seu antecessor.", "Nos registros dele, você lê como Basgiath negou reforços em Aretia. Sua dragoa morreu esperando ajuda. Naquela noite, Orven drenou a terra pela primeira vez.", "“Jamais voltarei a depender de uma escolha alheia. O primordial comandará todos os que levarem minha marca.”", "Kael descalça a luva. O mesmo símbolo das coleiras pulsa sob a pele. — @, acabei de ouvir alguém mandar que eu volte pra casa. E estava falando de Aretia."], ["Um céu dividido", "Sobre as Ruínas de Aretia, os grifos de Hrímnir voam lado a lado com os dragões de Aeryndra. Vaelora espera vocês junto ao portão.", "Você mostra o retrato. — Ele pediu reforços. Por que ninguém veio?", "— Os generais acharam que perderia a fronteira. Na época, eu era tenente. Levei a resposta a Orven. Durante anos disse a mim mesma que só era a mensageira.", "Vaelora abre o portão. — Desta vez vou entrar primeiro. — Atrás dela, Riven ergue o estandarte da Quarta Asa. Daren abre espaço na formação. — Guardei dois lugares. Cadê a porta?", "Das torres vem o estalo de uma casca se partindo. Kael dá um passo involuntário em direção ao som."], ["A proposta de Orven", "O ovo primordial está aberto. A magia das coleiras flui para o filhote, envelhecendo seu corpo a cada batida do coração. Orven o chama de Níðhogg.", "Orven fecha a mão. Kael saca a espada e encosta o fio na sua garganta. Os dedos dele tremem.", "— Entregue o comando dos dragões a mim, @. Eu curo seu amigo. Nunca mais um cavaleiro vai implorar por ajuda enquanto os outros decidem se vale a pena salvá-lo.", "— E o que os dragões perdem? — você pergunta. Orven sobe na sela. — A liberdade de escolher.", "Kael força a ponta da lâmina para baixo. — Na fazenda, quando um touro puxava a gente pela corda, meu pai sempre dizia a mesma coisa.", "Ele olha para a corrente que liga Orven à coleira do primordial. — Corta a maldita corda."], ["O preço do vínculo", "Níðhogg desaba entre as torres. Você golpeia a corrente. O ferro se abre e toda a magia roubada volta pelo braço de Orven.", "O Venin cai. Por um instante, ele encara a própria mão vazia. — Eu só queria que alguém tivesse vindo.", "Vaelora se ajoelha e segura a mão dele até o fim. — Eu sei.", "As marcas de Kael se desfazem. Níðhogg ergue a cabeça enorme. Aeryndra se aproxima e solta um pequeno assobio. O primordial responde com o pio desafinado de um recém-nascido.", "— Dezessete — diz a matriarca, encostando o focinho no dele. — Estão todos em casa.", "Kael se apoia no seu ombro. — Se o Daren perguntar, eu quero minha promoção. E uma manga nova."], ["O despertar", "Na manhã seguinte, a general Vaelora entrega a Kael a insígnia de tenente. Daren a prende na única manga que sobrou. — Agora a água é por sua conta, tenente. — Bruma já está de olho no brilho do metal.", "Enquanto os outros festejam, você encontra o diário de Orven sob uma pedra solta. Entre as páginas há um mapa do oceano, coberto de rotas de fuga.", "“Passei minha vida tentando construir um exército capaz de enfrentá-los. Se estiverem lendo isto, significa que fracassei.”", "“Os Venins nunca foram a maior ameaça deste mundo. Éramos apenas os primeiros a fugir dela.”", "Aeryndra pousa ao seu lado. Pela primeira vez, você vê a matriarca recuar diante de um som. Ele vem de muito além do mar.", "— Eles acordaram.", "A milhares de quilômetros dali, uma montanha abre os olhos.", "Fim da primeira saga • A Última Chama"]]
+const world36=i=>Math.max(0,Math.min(4,Math.floor((i-1)/3)))
+const partName29=stories29.map((_,i)=>i===0?'Prólogo':i===16?'Epílogo':['I','II','III','IV','V'][world36(i)]+' · '+['Chegada','Travessia','Desfecho'][(i-1)%3])
+const film29=$('film29'),lib29=$('library29')
+const alliance36=['Ele parece honesto. E estamos precisando de aliados.','Observe o grifo. Ele confia em seu cavaleiro. Isso já me diz bastante.','Podemos aceitar. Mas, se ele nos trair, quero ser o primeiro a mordê-lo.','Há cinco minutos ele tentou matar você. Humanos são criaturas fascinantes.','Confie nele se quiser. Eu continuarei observando.','Uma aliança temporária é uma decisão estrategicamente sensata.','Até as guerras mais antigas terminam quando dois inimigos descobrem uma causa em comum.']
+const reactions36=[
+'Fique perto de Kael, @.|A poeira denuncia as mãos deles.|Balde com pernas. Gostei dele.|Já chega de esperar. Vamos!|Eu vigio a muralha.|O elmo dele tem mais chance de sobreviver.|Hoje começa o nosso pacto.',
+'Eu protejo os feridos.|Só drenam pelo toque. Mantenha distância.|Agora a porta também é cadete?|Abra caminho. Eu cubro você.|Mire nas mãos.|Uma porta. Admito que funciona.|Salvar uma vida já vale o voo.',
+'As crias estão sozinhas.|O sinal veio dos ninhos.|Tenho um mau pressentimento sobre essa torre.|Quero Vargath vivo. Por enquanto.|Ele nos atraiu até aqui.|Uma distração cara. O alvo vale mais.|Ouço o vale pedir socorro.',
+'Os pequenos estão com medo.|O vento traz cinzas do vale.|Guarde água pra mim também.|Vão pagar por cada ninho.|Partimos agora.|Cortamos caminho pelo rio.|O vale chama por nós.',
+'Vamos juntos pela margem.|A roda afunda mais a cada curva.|Quero conhecer esse pai.|Queimaram a ponte errada.|Olhos na encosta.|Seis carroças. Poucas rotas de fuga.|Lembro de quando o rio era jovem.',
+'Eu fico com o pequeno.|Ele reconheceu o manto.|Uma sobrancelha basta.|Ninguém toca nessa cria.|Skeldir é meu.|Esse filhote tem ótima pontaria.|O fogo antigo vive naquele ovo.',
+'Vamos trazê-los de volta.|Examine o selo, @.|Essa coleira ficaria melhor em Skeldir.|Quebre esse ferro.|Ninguém me dá ordens.|Um recibo conveniente demais.|Um vínculo nasce de uma escolha.',
+'Eu tiro Kael daí.|Eles parecem assustados.|Sobrou a outra manga.|Outra flecha e eu respondo.|Não implore passagem.|A diplomacia durou duas flechas.|Conheci grifos que voavam ao nosso lado.',
+'Traga o desenho com cuidado.|Compare as marcas das rodas.|Aposto que o grifo é mais simpático.|Prepare-se pro mergulho.|Ele está acima de nós.|Um túnel evita a guarda inteira.|Três anos são pouco para quem espera.',
+'',
+'Tire as crias daqui, @.|A magia corre pelo ferro.|Não vou brincar com isso.|Eu queimaria este lugar inteiro.|Solte as jaulas.|A alavanca controla todas elas.|Ainda há vida sob aquelas escamas.',
+'Ajude Kael a levantar.|O corte está se espalhando.|Ele roubou mais um botão!|Mordrakk vai responder por isso.|Proteja Kael.|É a mesma marca das coleiras.|Bruma ainda lembra seu nome.',
+'Não deixe Kael sozinho.|A voz vem pela marca.|Não perdemos um amigo hoje.|Vamos caçar Orven.|Mantenha Kael à vista.|Precisamos cortar o comando na origem.|A dor de Orven atravessou gerações.',
+'Hoje todos vieram.|O ovo abriu cedo demais.|Nunca vi tantos bicos juntos.|Deixem o portão comigo.|Fique junto de Kael.|Os grifos cobrem nossos flancos.|Duas linhagens sob o mesmo céu.',
+'Eu escolhi você, @.|A corrente pulsa com a marca.|Gosto cada vez mais desse fazendeiro.|Corte o ferro!|Minha vontade é minha.|O conselho do pai dele é impecável.|A escolha é o primeiro fogo.',
+'Todos em casa, @.|Escute. É só um filhote.|Vamos arranjar duas mangas.|Acabou. Respire.|Você manteve sua palavra.|Dezessete de dezessete. Aceitável.|Hoje o pacto nasceu outra vez.',
+'Seja o que for, vamos juntos.|O som vem do outro lado do oceano.|Desta vez eu também prefiro as vacas.|Que venham.|Eu conheço esse som.|Precisaremos de um mapa maior.|Eu os ouvi antes do primeiro pacto.']
+let tele36=-1
 let ch29=0,pos29=0,review29=false,autoPlay29=false,at29=0,lines29=[],map29=0
-const unlocked29=()=>s.max>=50?6:Math.min(5,Math.floor(s.max/10))
+function unlocked29(){
+ const m=s.max||0
+ if(m>=50)return 16
+ const w=Math.floor(m/10)
+ return Math.max(s.book29?.high||0,3*w+(m%10>=5?2:m%10||s.f>10*w?1:0))
+}
 function init29(){
- if(!s.book29)s.book29={done:unlocked29(),seen:0}
+ if(s.book29?.saga!==1)s.book29={saga:1,done:unlocked29(),seen:0,page:0}
+ s.book29.high=unlocked29()
  const q=s.book29
  if(!Number.isInteger(q.done)||q.done< -1||q.done>unlocked29())q.done=unlocked29()
  $('open29').textContent='✦ Crônicas'+((q.seen&((2<<unlocked29())-1))===(2<<unlocked29())-1?'':' ◆')
@@ -553,8 +572,8 @@ function init29(){
 function library29open(){
  init29();$('books29').replaceChildren()
  stories29.forEach((a,i)=>{
- let open=i<=unlocked29(),world=Math.max(0,Math.min(4,i-1))
- let b=button('books29','<small>'+partName29[i]+'</small>'+(open?a[0]:'???')+'<small>'+(open?(s.book29.seen&(1<<i)?'Rever ›':'◆ Assistir ›'):'🔒 Conclua '+regions[world])+'</small>',()=>{lib29.close();story29(i,true)},false,!open)
+ let open=i<=unlocked29(),world=world36(i)
+ let b=button('books29','<small>'+partName29[i]+'</small>'+(open?a[0]:'???')+'<small>'+(open?(s.book29.seen&(1<<i)?'Rever ›':'◆ Assistir ›'):'🔒 '+(i===16?'Conclua Aretia':(i-1)%3===0?'Entre em '+regions[world]:'Vença a fase '+((i-1)%3===1?5:10)+' de '+regions[world]))+'</small>',()=>{lib29.close();story29(i,true)},false,!open)
  b.style.background='linear-gradient(#060616'+(open?'22':'bb')+',#08061afc),url('+city.src+') center '+world*25+'% / auto 500%'
  })
  lib29.showModal()
@@ -562,16 +581,20 @@ function library29open(){
 $('open29').onclick=library29open
 function story29(i,review=false){
  if(!playing||!Number.isInteger(i)||i<0||i>unlocked29())return
- mind28.hidden=true;ch29=i;review29=review;autoPlay29=false;map29=Math.min(4,Math.max(0,i-1))
+ mind28.hidden=true;ch29=i;review29=review;autoPlay29=false;map29=world36(i)
  lines29=stories29[i].slice(1)
- if(pet())lines29.splice(3,0,ch29===1?echoes29[pet().type]:['Ouvi seu nome também.','','Os filhotes estão acordando.','O grifo está tentando nos avisar.','Orven ainda está ouvindo.','Senti o vidro se partir daqui.','Também ouvi a resposta.'][ch29]+' '+['Estou aqui, @.','Vamos observar antes de agir.','Desta vez você vai na frente!','Só me dê o sinal.','Mantenha a guarda.','Que conveniente.','O tempo guarda ecos, @.'][pet().type])
+ tele36=-1
+ if(pet()){
+  tele36=i===16?5:lines29.length
+  lines29.splice(tele36,0,(i===9?alliance36:reactions36[i].split('|'))[pet().type])
+ }
  pos29=Math.min(lines29.length-1,Math.max(0,review?0:s.book29.page|0))
  film29.showModal();page29()
 }
 function page29(){
  if(!review29){s.book29.page=pos29;save()}
- at29=performance.now()
- const tele=pos29===3&&lines29.length===5
+ film29.querySelector('.verse').scrollTop=0;at29=performance.now()
+ const tele=pos29===tele36
  $('part29').textContent=partName29[ch29]+'  /  '+(pos29+1)+' de '+lines29.length
  $('voice29').textContent=tele?'✧ '+names[order[pet().type]]+' · Elo mental':regions[map29]
  $('title29').textContent=pos29===0?stories29[ch29][0]:''
@@ -600,10 +623,10 @@ function soar291(g,t,W,H){
 function paint29(){
  const el=$('sky29'),g=el.getContext('2d'),W=el.width=Math.min(1920,innerWidth*1.4),H=el.height=Math.round(W*innerHeight/innerWidth)
  const t=$('reduce').checked?0:(performance.now()-at29)/1000,z=Math.min(t/14,1),w=Math.min(2244,552*W/H)*(1-.07*z),h=Math.min(552,w*H/W)
- if(city.naturalWidth)g.drawImage(city,(2244-w)*[.48,.18,.81,.38,.62][pos29],560*map29+2+(552-h)*.4,w,h,0,0,W,H)
+ if(city.naturalWidth)g.drawImage(city,(2244-w)*[.48,.18,.81,.38,.62][pos29%5],560*map29+2+(552-h)*.4,w,h,0,0,W,H)
  const size=Math.min(W*.83,H*.83)
- if(pos29===3&&lines29.length===5)soar291(g,pet().type,W,H)
- else if(pos29===1&&atlas15.naturalWidth&&ch29>0&&ch29<6)enemy18(g,map29,3,W*.56,H*.39+size*.46,'idle',0,size*.78,0)
+ if(pos29===tele36)soar291(g,pet().type,W,H)
+ else if(pos29===1&&atlas15.naturalWidth&&[2,3,6,9,11,12,14,15].includes(ch29))enemy18(g,map29,3,W*.56,H*.39+size*.46,'idle',0,size*.78,0)
  for(let i=0;i<65;i++){g.fillStyle='rgba(255,219,149,'+(.45+.35*Math.sin(i+t))+')';g.beginPath();g.arc((i*199+t*9)%W,H-(i*91+t*15)%H,1+i%3*.6,0,7);g.fill()}
 }
 function finish29(end){
@@ -626,7 +649,7 @@ setInterval(()=>{
  if(!film29.open)return
  if(document.hidden){at29=performance.now();return}
  if(!$('reduce').checked||performance.now()-at29<1500)paint29()
- if(autoPlay29&&performance.now()-at29>11000)$('next29').click()
+ if(autoPlay29&&performance.now()-at29>Math.max(5500,lines29[pos29].length*75))$('next29').click()
 },66)
 
 const hues31=['#d48851','#52f787','#ff8725','#ff4056','#c1c8dc','#439dff','#ffdc52']
@@ -923,7 +946,7 @@ else {let danger28=s.b.h>s.b.hp*.25;strike(s.b,Math.random);if(dt<3000&&danger28
 }
 if(changed){if(dt>10000)s.msg='Enquanto você estava fora · '+(s.k-k)+' vitórias';if(old!==s.f)page=region();render();save()}}
 function change(fn){tick();let before=pet();fn();render();save();draw();if(pet()!==before){chat28=0;speak28(0)}}
-function go(f,auto){if(s.b.manual&&f!==s.f)return;s.auto=auto;s.target=s.loss=0;if(s.f!==f){s.wave=s.p=0;s.b=startBattle(f)}s.f=f;page=region();s.msg=auto?'Progressão automática':'Repetindo fase '+tag(f)}
+function go(f,auto){if(s.b.manual&&f!==s.f)return;s.auto=auto;s.target=s.loss=0;if(s.f!==f){s.wave=s.p=0;s.b=startBattle(f)}s.f=f;init29();page=region();s.msg=auto?'Progressão automática':'Repetindo fase '+tag(f)}
 $('farm').onclick=()=>change(()=>go(s.f,false))
 $('auto').onclick=()=>change(()=>go(Math.min(50,s.max+1),true))
 $('pause').onclick=()=>change(()=>s.run=!s.run)
@@ -1350,7 +1373,7 @@ $('nick').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$
 $('nick').oninput=()=>$('nick').setCustomValidity('')
 $('startGame').onclick=()=>{let name=$('nick').value.trim()
 if(!name){$('nick').setCustomValidity('Digite o nome do cavaleiro.');$('nick').reportValidity();return}
-if(newHero){$('receipt').textContent="";s=JSON.parse(fresh);s.book29={done:-1,seen:0};migrate();upgrade();offset=0;s.b=startBattle()}
+if(newHero){$('receipt').textContent="";s=JSON.parse(fresh);s.book29={saga:1,done:-1,seen:0};migrate();upgrade();offset=0;s.b=startBattle()}
 s.hero={name,v:values()};s.created=true;s.t=Date.now();$('editor').close();document.body.classList.remove('welcome');$('form').querySelector('.on').textContent='Salvar avatar';if(newHero){offset=0;enter();}else{save();render();draw()}}
 function dressed(index){
  if(!stance.naturalWidth)return
