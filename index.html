@@ -169,7 +169,7 @@ h2{margin:6px 0 15px}
 <div class=verse aria-live=polite><small id=voice29></small><h1 id=title29></h1><p id=verse29></p></div>
 <nav><button id=back29>‹ Anterior</button><span id=progress29></span><button id=play29>Auto</button><button id=next29>Avançar ›</button></nav></dialog>
 <main hidden><header><b>◆ DRAGONBOUND</b><button id=edit></button><strong id=gold></strong><button id=speed>1×</button><button id=pause></button><button onclick="$('settings').showModal()">⚙</button><button onclick="save();menu()">Início</button></header>
-<div id=tabs><button onclick="tabs(0)">⚔ Batalha</button><button onclick="tabs(1)">Cavaleiro</button><button onclick="tabs(2)">Dragões</button><button onclick="tabs(3)">Itens</button><button id=tal onclick="tabs(4)">Talentos</button><button onclick="tabs(5)">Loja</button></div>
+<div id=tabs><button onclick="tabs(0)">⚔ Batalha</button><button onclick="tabs(1)">Cavaleiro</button><button onclick="tabs(2)">Dragões</button><button onclick="tabs(3)">Itens</button><button id=tal onclick="tabs(4)">Talentos</button><button onclick="tabs(5)">Loja</button><button onclick="tabs(6)">Ferraria</button></div>
 <section id=status><strong id=wallet></strong><div id=xp></div><small id=pc></small></section>
 <style>
 #armory{padding:16px}#armory section{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}#armory select{width:auto;max-width:100%}#stashGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,238px),1fr));gap:10px;margin:14px 0}
@@ -187,13 +187,71 @@ h2{margin:6px 0 15px}
 <section class=bulk><button id=bagPrev>‹</button><span id=bagPage></span><button id=bagNext>›</button><b id=bulkGold></b><button id=sellBulk class=on>Vender seleção</button></section><small class=note id=bagNotice role=status></small>
 </aside>
 <dialog id=sellAsk><h2>Confirmar venda</h2><p id=sellText></p><section><button onclick="$('sellAsk').close()">Cancelar</button><button class=on id=doSell>Vender</button></section></dialog>
-<section id=found hidden></section><aside id=storefront hidden><div id=stock></div><p id=receipt role=status></p></aside><div id=trees hidden></div><article><div id=trail></div><canvas id=scene width=1200 height=400></canvas>
+<section id=found hidden></section><style>
+#tabs{grid-template-columns:repeat(7,1fr)}
+@media(max-width:800px){#tabs{grid-template-columns:repeat(3,1fr)}}
+#forge{background:radial-gradient(ellipse at 50% 0,#54253b,transparent 66%),#110f22;padding:clamp(12px,3vw,34px);border:1px solid #895440;border-radius:10px}
+#forge h2{margin:0 0 8px;font-size:26px}
+#forgeBalance{text-align:center;color:#ffd17b;margin-bottom:20px}
+#anvil{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+#anvil>div{background:#0e0b1cbf;border:1px solid #59384e;border-radius:9px;padding:18px;min-width:0}
+#forge select,#forge button{width:100%;max-width:100%;margin:6px 0;padding:10px}
+#forge label,#forge summary{display:block;color:#ffda95;font:bold 17px Georgia;margin-bottom:8px}
+#forge summary{cursor:pointer}
+#forge small{display:block;line-height:1.5;color:#c7bed9}
+#forge details{margin:16px 0 0}
+#forge table{width:100%;text-align:center;color:#decee6}
+#forge th{color:#f3c68a}
+#forge td{padding:3px}
+#forgeName{font:21px Georgia;color:#ffdd97}
+#forgeCard{text-align:center}
+#forgeIcon{display:grid;place-items:center;width:74px;height:74px;border:1px solid #ce8b51;border-radius:14px;margin:0 auto 12px;background:radial-gradient(#844130,#171128)}
+#forgeIcon b{transform:scale(1.35)}
+#segments{display:flex;gap:4px;margin:17px 0}
+#segments span{flex:1;height:8px;background:#403348;transform:skew(-15deg)}
+#segments .lit{background:#ffbd5a;box-shadow:0 0 7px #ff7c2d}
+#forgePower{font-size:19px;color:#88f8dc}
+#forge #strike30:enabled{background:linear-gradient(#ffdc83,#df873f);color:#25131a;font-weight:bold;border-color:#ffdf85}
+#result30{text-align:center;margin:14px auto 0;color:#8df8dc;min-height:22px}
+#forge .low30{color:#ffad94}
+@keyframes fire30{to{box-shadow:inset 0 0 13px #ff942c99,0 0 10px #ff9b40;border-color:#ffd169}}
+body .hot30{animation:fire30 1.4s infinite alternate;border:1px solid #e98d49!important}
+body .sun30{filter:drop-shadow(0 0 6px #ffc54b);background:radial-gradient(#ad522c,#341230)!important}
+body .sun30 .icon{filter:drop-shadow(0 0 6px #ffe365)}
+@media(prefers-reduced-motion:reduce){body .hot30{animation:none}}
+@media(max-width:800px){#anvil{grid-template-columns:1fr}}
+</style>
+<div id=forge hidden>
+<h2>Ferraria</h2><div id=forgeBalance></div>
+<div id=anvil><div><label for=slot30>Tipo de equipamento</label><select id=slot30></select>
+<label for=item30>Peça de origem</label><select id=item30></select>
+<small id=base30></small><p>Guarde os drops na aba Itens para usar aqui.</p><small>Peças aprimoradas recebem proteção contra venda. Você pode retirá-la em Itens.</small></div>
+<div id=forgeCard><div id=forgeIcon></div><div id=forgeName></div><div id=segments></div><div id=forgePower></div><p id=chance30></p><button id=strike30></button><small id=hint30></small></div>
+<div><label for=target30>Transferir aprimoramento</label><small>Escolha outra peça do mesmo tipo em +0. A origem volta a +0 e o destino recebe todos os níveis.</small>
+<select id=target30></select><small id=to30></small><button id=move30></button><small>100 de ouro por nível · Sucesso garantido</small></div></div>
+<div role=status id=result30></div>
+<details><summary>✦ Custos e chances por nível</summary><table><thead><tr><th>Nível desejado</th><th>Ouro</th><th>Sucesso</th></tr></thead><tbody id=tiers30></tbody></table><small>+2% do PC original por nível, até +30%. O PC total do cavaleiro é arredondado. Os atributos secundários permanecem iguais. O combate usa o novo PC a partir do próximo duelo.</small></details></div>
+<aside id=storefront hidden><div id=stock></div><p id=receipt role=status></p></aside><div id=trees hidden></div><article><div id=trail></div><style>
+#quick30{position:absolute;bottom:2%;left:.7%;z-index:2;padding:6px 12px;background:#0e0b20e8;border:1px solid #edbb68;color:#ffe7aa;box-shadow:0 2px 10px #08051b;font:clamp(11px,1.2vw,16px) Georgia}
+#kit30{max-height:92dvh;width:min(92vw,610px);padding:16px;box-sizing:border-box;overflow:auto}
+#kit30 h2{margin:0 0 12px}
+#kit30 .row30{display:flex;align-items:center;gap:10px;border:1px solid #534260;background:#141124;border-radius:6px;margin:5px 0;padding:6px 10px}
+#kit30 .icon{flex:none}
+#kit30 .match30{border-color:#efb866;background:#322038}
+#kit30 .row30>span{margin-left:auto;text-align:right}
+#kit30 small{display:block;color:#cabbdd}
+#gain30{margin:8px 0;color:#8dffe0;text-align:center}
+#kit30 .actions30{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#kit30 button{flex:1}
+</style>
+<dialog id=kit30><h2>Meus itens</h2><div id=worn30></div><div id=new30></div><div id=gain30></div><div class=actions30><button id=keep30 class=on>Manter</button><button id=sell30></button><button onclick="this.closest('dialog').close()">Fechar</button></div></dialog>
+<div style="position:relative"><canvas id=scene width=1200 height=400></canvas><button id=quick30>⚔ Meus itens</button></div>
 <section><div id=info></div><div id=chance></div><button id=farm>Farming</button><button id=auto>Progressão</button></section>
 <div id=map><button style="float:right;margin-left:6px" id=open29>✦ Crônicas</button><button id=viewDragons style="float:right;margin-left:6px" onclick="openBook21()">✦ Ver dragões</button><button id=viewSigns disabled style="float:right">✦ Ver sinetes</button><div id=mana></div><small id=hatch></small><select id=zone></select> <small id=note></small><nav id=routes></nav><div id=result></div></div></article>
 <div id=cols><aside id=gear><h2>Equipamentos</h2><div id=paper><canvas id=paperHero width=627 height=627></canvas><strong id=crest style="padding:8px;color:#ffda8e"></strong></div><div id=bag></div><small id=set></small></aside>
 <aside id=partner><h2>Dragão vinculado</h2><div id=bond><canvas id=wing width=540 height=310></canvas></div><div id=skill></div><button hidden id=ask28>✧ Ouvir dragão</button></aside>
 <aside id=collection style="grid-column:1/-1"><h2>Minha coleção</h2><section><button id=openBook onclick="openBook21()">✦ Guia de dragões</button><small id=total></small><div id=pages><button id=prev>‹</button><button id=next>›</button></div></section><div id=nest></div></aside><aside id=history><h2>Últimos drops</h2><small id=log></small><details><summary>Chances e regras</summary><small id=rules></small></details></aside></div>
-<footer><span id=save>Salvamento local · Até 8 h offline a 1×</span><span>2.9.2 • Crônicas</span></footer></main>
+<footer><span id=save>Salvamento local · Até 8 h offline a 1×</span><span>2.10 • Ferraria</span></footer></main>
 <style>
 #codex{width:min(960px,96vw);padding:clamp(12px,2vw,26px);max-height:94dvh;background:radial-gradient(ellipse at top left,#30204a,#100e20 74%);color:#fff0d6}
 #codex::backdrop{background:#060415ce}
@@ -311,7 +369,7 @@ const remainderXP=()=>Number.isInteger(s.xpFifth)&&s.xpFifth>=0&&s.xpFifth<5?s.x
 const reward=()=>basicXP()+Math.floor((basicXP()+remainderXP())/5)
 const bondScale=()=>Math.min(1,.12+.045*s.max)
 const worn=j=>s.gear[j].find(a=>a.id===s.pin[j])||s.gear[j][0],setTier=()=>Math.min(...slots.map((_,j)=>worn(j)?.r??-1))
-const base=()=>50+50*level(),gearPC=()=>slots.reduce((a,_,j)=>a+(worn(j)?.pc||0),0),dl=j=>1+Math.floor(Math.sqrt(pet(j).x/10)),dragonPC=j=>j<0?0:Math.round(db[pet(j).type]*bondScale())+5*Math.min(dl(j)-1,2+s.max*2),pc=()=>Math.round((base()+gearPC()+dragonPC(s.d))*([1,1.04,1.07,1.12][setTier()+1]))
+const base=()=>50+50*level(),gearPC=()=>slots.reduce((a,_,j)=>a+(power30(worn(j))),0),dl=j=>1+Math.floor(Math.sqrt(pet(j).x/10)),dragonPC=j=>j<0?0:Math.round(db[pet(j).type]*bondScale())+5*Math.min(dl(j)-1,2+s.max*2),pc=()=>Math.round((base()+gearPC()+dragonPC(s.d))*([1,1.04,1.07,1.12][setTier()+1]))
 function heal(b,n){b.h=Math.min(b.hp,b.h+Math.round(n))}
 function protect(b,n){b.shield=Math.min(b.cap,b.shield+Math.round(n))}
 function finish(b){
@@ -395,7 +453,7 @@ let j=rand(5),a=craft(j,r,s.f,Math.random());a.id=s.k;s.pending.push(a)
 
 
 
-drops.push(labels[j][r]+' +'+a.pc+' PC')}
+drops.push(name30(a)+' +'+a.pc+' PC')}
 if(e>=0){s.common27=e<2?s.common27+1:0;let sign=rollSign22(e);s.encounters.push({type:e,sign});drops.push(names[order[e]]+' · '+spells[sign])}
 for(let t of drops)s.log.unshift(tag(s.f)+' · '+t)
 s.log=s.log.slice(0,7);return drops.join(' · ')}
@@ -575,7 +633,7 @@ selected=j;$('slot').textContent=slots[j];$('list').innerHTML='<p>Selecione uma 
 function choose(id){change(()=>s.pin[j]=id);$('items').close()}
 button('list','Automático · Melhor PC',()=>choose(0),!s.pin[j])
 for(let a of s.gear[j]){
-button('list',labels[j][a.r]+' • '+a.pc+' PC<small>'+a.stat+'</small>',()=>choose(a.id),s.pin[j]===a.id)
+button('list',name30(a)+suffix30(a)+' • '+fmt(power30(a))+' PC<small>'+a.stat+'</small>',()=>choose(a.id),s.pin[j]===a.id)
 button('list',a===worn(j)?'Equipado':a.star?'Protegido':'Vender · '+valueOfGear(a)+' ouro',()=>change(()=>{let k=s.gear[j].indexOf(a);if(k>=0&&!a.star&&a!==worn(j)){s.gear[j].splice(k,1);s.coins+=valueOfGear(a)}}),false,a.star||a===worn(j))
 $('list').append(document.createElement('br'))}
 if(!$('items').open)$('items').showModal()}
@@ -586,15 +644,45 @@ $('trees').innerHTML='<h2>Talentos · '+points()+' pontos livres</h2><p>Ganhe um
 list.forEach(([name,e],i)=>button('branch'+Math.floor(i/4),'<span>'+talent(i)+'/10 '+(points()&&talent(i)<10?'＋':'')+'</span><b>'+name+'</b><small>'+e+'</small>',()=>change(()=>{if(points()&&talent(i)<10)s.skills[i]++}),false,!points()||talent(i)>=10))
 $('trail').innerHTML='Fase '+tag(s.f)+'　'+Array.from({length:6},(_,i)=>'<span class="'+(i<s.wave?'done':i===s.wave?'live':'')+'">'+(i===5?boss()?'☠':'◆':'●')+'</span>').join('')+'　Ronda '+(s.wave+1)+'/6'
 }
+const names30=[['Sabre de Bronze','Gume da Aurora','Eclipse de Aretia'],['Capuz de Patrulha','Máscara do Grifo','Diadema de Eldheim'],['Gibão de Guarnição','Couraça de Âmbar','Manto de Obsidiana'],['Calça de Vigia','Grevas da Névoa','Guardas do Abismo'],['Coturnos de Marcha','Passos da Bruma','Asas da Tempestade']]
+function name30(a){return (a.variant===1?names30:labels)[a.j][a.r]}
+function kitView30(){
+ const drop=s.pending[0]
+ $('worn30').replaceChildren();$('new30').replaceChildren()
+ function row(root,j,a,head){
+ let el=document.createElement('div')
+ el.className='row30'+(drop?.j===j?' match30':'')
+ el.innerHTML=icon9(j)+'<div><small></small><b></b></div><span></span>'
+ el.querySelector('small').textContent=head+(a?' · '+rare[a.r]:'')
+ let name=el.querySelector(':scope > div > b')
+ name.textContent=a?name30(a)+suffix30(a):'Vazio'
+ if(a){name.style.color=tone[a.r];el.lastChild.textContent=fmt(power30(a))+' PC';let stat=document.createElement('small');stat.textContent=a.stat;el.lastChild.append(stat)}
+ glow30(el,a);$(root).append(el)
+ }
+ slots.forEach((v,j)=>row('worn30',j,worn(j),v))
+ $('sell30').hidden=!drop||!!drop.star;$('keep30').hidden=!drop
+ $('gain30').textContent='Nenhum drop pendente'
+ if(!drop)return
+ row('new30',drop.j,drop,'Novo drop · '+s.pending.length+' na fila')
+ const prev=worn(drop.j),delta=power30(drop)-power30(prev)
+ $('gain30').style.color=delta<0?'#ffad9a':'#90ffde'
+ $('gain30').textContent=(delta>0?'+':'')+fmt(delta)+' PC na peça · '+(prev?'Comparação com '+name30(prev)+suffix30(prev):'Espaço livre')
+ $('sell30').textContent='Vender · '+valueOfGear(drop)+' ouro'
+ $('keep30').onclick=()=>{resolveDrop(drop,false);kitView30()}
+ $('sell30').onclick=()=>{resolveDrop(drop,true);kitView30()}
+}
+$('quick30').onclick=()=>{kitView30();$('kit30').showModal()}
 function craft(j,r,f,q){
+ let variant=q<.5?1:0
+ q=variant?q*2:q*2-1
  let budget=2+1.65*f+.045*f*f
- let pc=Math.max(1,Math.round(budget*[.64,1,1.43][r]*(.88+q*.24)))
- let stat='+'+Math.max(1,Math.round(pc/7))+' '+['ATQ','DEF','vida','DEF','vel. de ataque'][j]
- return {j,r,pc,stat}
+ let pc=Math.max(1,Math.round((variant?.96:1)*budget*[.64,1,1.43][r]*(.88+q*.24)))
+ let stat='+'+Math.max(1,Math.round(pc/(variant?6:7)))+' '+['ATQ','DEF','vida','DEF','vel. de ataque'][j]
+ return {j,r,pc,stat,variant}
 }
 const valueOfGear=a=>Math.ceil(a.pc*.4),icon9=j=>'<b class="icon" style="display:inline-block;width:46px;height:46px;vertical-align:middle;background-position:'+j*25+'% center"></b>'
 function stash(a){
- let bag=s.gear[a.j];bag.push(a);bag.sort((x,y)=>y.pc-x.pc)
+ let bag=s.gear[a.j];bag.push(a);bag.sort((x,y)=>power30(y)-power30(x))
 }
 function resolveDrop(a,sell){
  change(()=>{
@@ -610,8 +698,8 @@ function market(){
  let a=s.pending[0],box=$('found')
  box.hidden=!a||tab===3
  if(a){
- let prev=worn(a.j)?.pc||0
- box.innerHTML=icon9(a.j)+'<div><small>Espólio · '+s.pending.length+' pendente(s)</small><b style="color:'+tone[a.r]+'">'+labels[a.j][a.r]+' · '+rare[a.r]+'</b><small>'+a.pc+' PC ('+(a.pc>=prev?'+':'')+(a.pc-prev)+') · '+a.stat+'</small></div>'
+ let prev=power30(worn(a.j))
+ box.innerHTML=icon9(a.j)+'<div><small>Espólio · '+s.pending.length+' pendente(s)</small><b style="color:'+tone[a.r]+'">'+name30(a)+' · '+rare[a.r]+'</b><small>'+a.pc+' PC ('+(a.pc>=prev?'+':'')+fmt(a.pc-prev)+') · '+a.stat+'</small></div>'
  button('found','Manter',()=>resolveDrop(a,false),true)
  if(!a.star)button('found','Vender · '+valueOfGear(a)+' ouro',()=>resolveDrop(a,true))
  }
@@ -627,11 +715,11 @@ function market(){
  s.coins-=fee;s.rolls++;$('receipt').textContent='O ferreiro recebeu novas peças.'
  }),false,s.coins<fee)
  function offer(id,a,price,key){
- let {j,r,pc,stat}=a,delta=pc-(worn(j)?.pc||0),sold=s.sold.includes(key)
- let el=button(id,labels[j][r]+'<small>'+rare[r]+' · '+pc+' PC · '+stat+'</small><small>'+(delta>0?'+':'')+delta+' PC em relação à peça equipada</small>'+(sold?'Vendido':'Comprar · '+price+' ouro'),()=>change(()=>{
+ let {j,r,pc,stat}=a,delta=pc-(power30(worn(j))),sold=s.sold.includes(key)
+ let el=button(id,name30(a)+'<small>'+rare[r]+' · '+pc+' PC · '+stat+'</small><small>'+(delta>0?'+':'')+fmt(delta)+' PC em relação à peça equipada</small>'+(sold?'Vendido':'Comprar · '+price+' ouro'),()=>change(()=>{
  if(!current()||s.sold.includes(key)||s.coins<price)return
  s.coins-=price;s.sold.push(key);stash({...a,id:--s.shopID})
- $('receipt').textContent=labels[j][r]+' adquirido · '+pc+' PC'
+ $('receipt').textContent=name30(a)+' adquirido · '+pc+' PC'
  }),false,sold||s.coins<price)
  el.style.color=tone[r]
  }
@@ -639,7 +727,7 @@ function market(){
  slots.forEach((slot,j)=>{
  let row=document.createElement('aside');row.id='shelf'+j
  let r=j===special?2:random()<.55?1:0
- row.innerHTML=icon9(j)+' <b>'+slot+'</b><small style="color:#ffda8a">'+(j===deal?'Oferta · −30%':j===special?'✦ Destaque épico':'Equipado · '+(worn(j)?.pc||0)+' PC')+'</small>'
+ row.innerHTML=icon9(j)+' <b>'+slot+'</b><small style="color:#ffda8a">'+(j===deal?'Oferta · −30%':j===special?'✦ Destaque épico':'Equipado · '+(power30(worn(j)))+' PC')+'</small>'
  $('shelves').append(row)
  offer(row.id,craft(j,r,level,random()),Math.ceil(([15,45,135][r]+level*[4,10,24][r])*(j===deal?.7:1)),j)
  })
@@ -750,7 +838,7 @@ army.onload=()=>{
 let bagOffset=0,marked=new Set(),selling=[]
 function allPieces(){return [...s.pending,...s.gear.flat()]}
 const available=a=>!a.star&&worn(a.j)!==a
-function surplus(a){let b=worn(a.j);return available(a)&&b&&a.pc<=b.pc&&a.r<=b.r}
+function surplus(a){let b=worn(a.j);return available(a)&&b&&power30(a)<=power30(b)&&a.r<=b.r}
 function inventory(){
  if(tab!==3)return
  let all=allPieces(),pending=new Set(s.pending),k=$('bagKind').value,r=$('bagRare').value,state=$('bagState').value
@@ -770,13 +858,13 @@ function inventory(){
  if(!visible.length)root.textContent=all.length?'Nenhuma peça com esses filtros.':'Vença rondas ou visite a loja para obter equipamentos.'
  for(let a of visible.slice(bagOffset,bagOffset+12)){
  let card=document.createElement('div'),on=marked.has(a),used=worn(a.j)===a,isNew=pending.has(a)
- card.className='lootCard'+(on?' picked':'');root.append(card)
+ card.className='lootCard'+(on?' picked':'');root.append(card);glow30(card,a)
  function add(cls,label,cb,off=false){let el=document.createElement('button');el.className=cls;el.textContent=label;el.disabled=off;el.onclick=cb;card.append(el);return el}
  let el=add('pickGear','',()=>{if(on)marked.delete(a);else marked.add(a);inventory()},!available(a))
  el.setAttribute('aria-pressed',on);el.innerHTML=icon9(a.j)+'<span><b></b><small></small><small></small></span>'
- el.querySelector('span b').textContent=(on?'✓ ':'')+labels[a.j][a.r]
+ el.querySelector('span b').textContent=(on?'✓ ':'')+name30(a)+suffix30(a)
  el.querySelector('span b').style.color=tone[a.r]
- el.querySelector('small').textContent=rare[a.r]+' · '+a.pc+' PC'+(isNew?' · Pendente':'')
+ el.querySelector('small').textContent=rare[a.r]+' · '+fmt(power30(a))+' PC'+(isNew?' · Pendente':'')
  el.querySelector('small:last-child').textContent=a.stat
  add('protect',a.star?'★':'☆',()=>change(()=>{a.star=!a.star})).title=a.star?'Desproteger':'Proteger da venda'
  add('equipGear',used?'Equipado':isNew?'Guardar':'Equipar',()=>change(()=>{
@@ -790,7 +878,7 @@ function inventory(){
 function askSale(arr){
  selling=arr.filter(available)
  if(!selling.length)return
- let total=selling.reduce((n,a)=>n+valueOfGear(a),0),epic=selling.filter(a=>a.r===2).length,better=selling.filter(a=>a.pc>(worn(a.j)?.pc||0)).length
+ let total=selling.reduce((n,a)=>n+valueOfGear(a),0),epic=selling.filter(a=>a.r===2).length,better=selling.filter(a=>power30(a)>(power30(worn(a.j)))).length
  $('sellText').textContent='Vender '+selling.length+' peça(s) por '+fmt(total)+' ouro? '+(epic?epic+' épica(s). ':'')+(better?better+' com mais PC que o equipamento atual. ':'')+'A venda é definitiva.'
  $('sellAsk').showModal()
 }
@@ -807,7 +895,7 @@ $('bagNext').onclick=()=>{bagOffset+=12;inventory()}
 slots.forEach((v,i)=>$('bagKind').add(new Option(v,i)))
 rare.forEach((v,i)=>$('bagRare').add(new Option(v,i)))
 for(let id of ['bagKind','bagRare','bagState'])$(id).onchange=()=>{bagOffset=0;marked.clear();inventory()}
-function render(){inventory();trees();market();if($('items').open)compare(selected);
+function render(){if($('kit30').open)kitView30();show30();inventory();trees();market();if($('items').open)compare(selected);
 $('edit').textContent=s.hero.name||'Criar cavaleiro'
 $('gold').textContent='Nv. '+level()+'  •  '+fmt(pc())+' PC'
 $('pause').textContent=s.run?'Ⅱ Pausar':'▶ Retomar'
@@ -819,12 +907,12 @@ $('result').textContent=s.msg
 $('zone').innerHTML=regions.map((r,j)=>'<option value='+j+'>'+r+'</option>').join('');$('zone').value=page
 for(let id of ['routes','bag','nest'])$(id).replaceChildren()
 for(let i=1;i<=10;i++){let f=i+page*10;button('routes',(boss(f)?'☠ ':f<=s.max?'✓ ':'')+i,()=>change(()=>go(f,false)),s.f===f,f>s.max+1).title=req(f)+' PC · '+odds(f)+'%'}
-slots.forEach((v,j)=>{let a=worn(j);button('bag','<b class="icon" style="background-position:'+j*25+'% center;opacity:'+(a?1:.4)+'"></b><div>'+v+'<small>'+(a?labels[j][a.r]+' · '+rare[a.r]:'Vazio')+'</small></div><span>'+(a?'+'+a.pc:'—')+'</span>',()=>compare(j)).style.color=tone[a?.r||0]})
+slots.forEach((v,j)=>{let a=worn(j);let tile30=button('bag','<b class="icon" style="background-position:'+j*25+'% center;opacity:'+(a?1:.4)+'"></b><div>'+v+'<small>'+(a?name30(a)+suffix30(a)+' · '+rare[a.r]:'Vazio')+'</small></div><span>'+(a?'+'+fmt(power30(a)):'—')+'</span>',()=>compare(j));tile30.style.color=tone[a?.r||0];glow30(tile30,a)})
 $('set').textContent=setTier()<0?'Equipe os cinco espaços para ativar um conjunto.':'Conjunto '+rare[setTier()]+' · +'+[4,7,12][setTier()]+'% PC'
 showPets()
 let start=20*(level()-1)**2,end=20*level()**2
 $('xp').innerHTML=fmt(s.x-start)+' / '+fmt(end-start)+' XP<i><em style="width:'+100*(s.x-start)/(end-start)+'%"></em></i>'
-$('pc').innerHTML='Base '+base()+' · Itens '+gearPC()+'<br>Vínculo '+dragonPC(s.d)+' · '+fmt(s.k)+' vitórias'
+$('pc').innerHTML='Base '+base()+' · Itens '+fmt(gearPC())+'<br>Vínculo '+dragonPC(s.d)+' · '+fmt(s.k)+' vitórias'
 $('log').textContent=s.log.join('  •  ')||'Nenhum item ou ovo ainda.'
 $('rules').innerHTML='XP do cavaleiro · A cada 5 XP de combate, você recebe 1 XP extra. Sgyael (azul) é 25% mais frequente que Svarn (preto). Gullnir (dourado) tem metade da chance de Svarn. Após quatro ovos marrons ou verdes seguidos, o próximo será laranja ou mais raro. Libertar também conta. Ovos na ronda atual · '+eggs().map((v,i)=>names[order[i]]+' '+v.toLocaleString('pt-BR',{maximumFractionDigits:6})+'%').join(', ')+'. Sinetes · Metal 55%, Gelo 27%, Fogo 13%, Raio 4,5%, Sombra 0,5%. Para Svarn (preto), Metal tem 54,9% e Sombra tem 0,6%. A energia persiste entre duelos. Fases concluídas rendem ouro e drops, mas o treino do cavaleiro, dragão e sinete para no nível 1 + duas vezes o número da fase. O PC dos vínculos cresce com o avanço na campanha. Estimativa de 100 fases com os atributos atuais. A vida e o escudo persistem por seis rondas. Derrotas reiniciam a fase sem perder recompensas. Guerreiros causam sangramento, magos aumentam o dano direto recebido em 20% e demônios atacam três vezes e queimam. Efeitos duram duas ações inimigas dentro da ronda. Chefes do mundo causam dano duplo a cada terceiro golpe. Equipamento e vínculo mudam no próximo duelo. Equipamentos neste duelo · '+rates().map((r,i)=>rare[i]+' '+fmt(r)+'%').join(', ')+'. O vínculo ativo ganha experiência. Atributos viram PC. O conjunto usa a menor raridade equipada. '
 }
@@ -1938,8 +2026,80 @@ $('prog').style.width=b.h/b.hp*100+'%'
 $('mana').textContent=b.type==null?'Sem sinete':title(b.id)+' · '+spells[b.sign]+' · '+b.energy+'/'+(b.lv>=20?80:100)+' energia'
 $('life').textContent='♥ '+b.h+'/'+b.hp+' PV · ◈ '+b.shield+'/'+b.cap+' escudo • Ronda '+b.e+'/'+b.enemy+' PV'+(b.bleed?' · Sangramento '+b.bleed:'')+(b.fragile?' · Defesa reduzida '+b.fragile:'')+(b.scorch?' · Queimadura '+b.scorch:'')
 }
+function plus30(a){return Number.isInteger(a?.forge)&&a.forge>0&&a.forge<=15?a.forge:0}
+function power30(a,n=plus30(a)){return a?Math.round(a.pc*(100+2*n))/100:0}
+function suffix30(a){return plus30(a)?' +'+plus30(a):''}
+function glow30(el,a){
+ el.classList.toggle('hot30',plus30(a)>=10)
+ el.classList.toggle('sun30',plus30(a)===15)
+ el.style.animationPlayState=$('reduce').checked?'paused':'running'
+}
+const tiers30data=[[3,100,100],[6,300,85],[9,750,65],[12,1500,40],[14,3000,25],[15,5000,15]]
+$('tiers30').innerHTML=tiers30data.map(([n,c,p],i)=>'<tr><td>+'+(i===5?'15':(i?tiers30data[i-1][0]+1:1)+' a +'+n)+'</td><td>'+fmt(c)+'</td><td>'+p+'%</td></tr>').join('')
+slots.forEach((v,i)=>$('slot30').add(new Option(v,i)))
+let source30=null,dest30=null
+const piece30=a=>name30(a)+suffix30(a)+' · '+fmt(power30(a))+' PC · '+a.stat+(worn(a.j)===a?' · Equipado':'')+' (#'+Math.abs(a.id)+(a.id<0?'L':'')+')'
+function show30(){
+ if(tab!==6)return
+ const j=+$('slot30').value,bag=s.gear[j]
+ if(!bag.includes(source30)){source30=worn(j);dest30=null}
+ const a=source30,n=plus30(a),tier=tiers30data.find(x=>x[0]>n),targets=bag.filter(b=>b!==a&&!plus30(b))
+ if(!targets.includes(dest30))dest30=null
+ function list(id,arr,sel,placeholder){
+ const el=$(id);el.replaceChildren()
+ if(!sel)el.add(new Option(placeholder,''))
+ for(const b of arr)el.add(new Option(piece30(b),bag.indexOf(b),false,b===sel))
+ el.disabled=!arr.length
+ }
+ list('item30',bag,a,'Nenhuma peça guardada')
+ list('target30',targets,dest30,targets.length?'Escolha o destino':'Sem destino disponível')
+ $('forgeBalance').textContent='◈ '+fmt(s.coins)+' ouro   ·   '+fmt(pc())+' PC do cavaleiro'
+ $('base30').textContent=a?rare[a.r]+' · '+a.pc+' PC base · '+a.stat:''
+ $('forgeIcon').innerHTML=icon9(j);glow30($('forgeIcon'),a)
+ $('forgeName').textContent=a?name30(a)+' +'+n:'Escolha uma peça'
+ $('segments').innerHTML=Array.from({length:15},(_,i)=>'<span class="'+(i<n?'lit':'')+'"></span>').join('')
+ $('forgePower').textContent=a?fmt(power30(a))+(tier?' → '+fmt(power30(a,n+1)):'')+' PC':''
+ $('chance30').textContent=a?tier?tier[2]+'% de sucesso · +'+2*(n+1)+'% do PC base':'Máximo · +30% do PC base':''
+ $('strike30').disabled=!a||!tier||s.coins<tier[1]
+ $('strike30').textContent=!a?'Aprimorar':tier?'Forjar +'+(n+1)+' · '+fmt(tier[1])+' ouro':'Nível máximo'
+ $('hint30').textContent=a&&tier?(s.coins<tier[1]?'Faltam '+fmt(tier[1]-s.coins)+' de ouro. ':'')+'Em caso de falha, só o ouro é consumido.':''
+ $('move30').textContent=n?'Transferir +'+n+' · '+fmt(n*100)+' ouro':'Transferir'
+ $('move30').disabled=!n||!dest30||s.coins<n*100
+ $('to30').textContent=!n?'Aprimore a origem primeiro.':dest30?'Destino após a troca · '+fmt(power30(dest30,n))+' PC'+(s.coins<n*100?' · Ouro insuficiente':''):''
+}
+for(const id of ['slot30','item30','target30'])$(id).onchange=()=>{
+ const a=s.gear[+$('slot30').value][$(id).value]
+ if(id==='target30')dest30=a
+ else {source30=id==='item30'?a:null;dest30=null}
+ $('result30').textContent='';show30()
+}
+function apply30(move){
+ const a=source30,b=dest30,j=+$('slot30').value,n=plus30(a)
+ if(!a||!s.gear[j].includes(a))return
+ const tier=tiers30data.find(x=>x[0]>n)
+ if(move?(!n||!b||a===b||!s.gear[j].includes(b)||plus30(b)):!tier)return
+ const cost=move?n*100:tier[1]
+ if(s.coins<cost)return
+ if(move&&!confirm('Transferir +'+n+' de '+piece30(a)+' para '+piece30(b)+' por '+fmt(cost)+' de ouro? A origem volta a +0.'))return
+ change(()=>{
+ s.coins-=cost
+ const ok=move||Math.random()*100<tier[2]
+ if(ok){
+ if(move){a.forge=0;b.forge=n;b.star=true;source30=b;dest30=null}
+ else {a.forge=n+1;a.star=true}
+ s.gear[j].sort((x,y)=>power30(y)-power30(x))
+ }
+ $('result30').className=ok?'':'low30'
+ $('result30').textContent=(ok?(move?'Transferência concluída':'Sucesso')+' · '+name30(source30)+suffix30(source30):'Falha · Peça mantida em +'+n)+' · −'+fmt(cost)+' ouro'
+ })
+}
+$('strike30').onclick=()=>apply30(false)
+$('move30').onclick=()=>apply30(true)
+
 function tabs(n){
-tab=n;$('storefront').hidden=n!==5;$('trees').hidden=n!==4;$('armory').hidden=n!==3;$('found').hidden=n===3||!s.pending.length;if(n===3)inventory()
+tab=n;$('forge').hidden=n!==6
+if(n===6){$('result30').textContent='';if(!s.gear[+$('slot30').value].length)$('slot30').value=Math.max(0,s.gear.findIndex(arr=>arr.length));show30()}
+$('storefront').hidden=n!==5;$('trees').hidden=n!==4;$('armory').hidden=n!==3;$('found').hidden=n===3||!s.pending.length;if(n===3)inventory()
 Array.from($('tabs').children).forEach((v,i)=>v.classList.toggle('on',n===i))
 document.querySelector('article').hidden=n!==0
 $('cols').classList.toggle('full',n!==1)
